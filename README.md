@@ -1,0 +1,86 @@
+# Suprsonic Video MCP
+
+A hosted MCP server that lets an AI agent work with a video from its link: download it or only its audio, watch what it shows, read what is said, make its subtitles, and list the videos of a channel or playlist. It takes public links of YouTube, TikTok, Instagram, X and Facebook, and direct links to a video file.
+
+Nothing to install: no yt-dlp, no ffmpeg, no local process. So it also works in ChatGPT, Claude on the web and cloud coding agents, which cannot start a server on your machine.
+
+```
+https://suprsonic.ai/v1/mcp/video
+```
+
+Streamable HTTP. A client that supports MCP sign-in needs only this address: the first tool call opens Suprsonic's sign-in. Any other client sends your key as `Authorization: Bearer omk_...` ([get one](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=readme&utm_campaign=video-mcp), 25 free credits, no card).
+
+## Tools
+
+| Tool | What the agent gets | Credits |
+| --- | --- | --- |
+| `video-download` | A link to the MP4, or the MP3 or M4A audio, that works for one hour. Up to 3 hours and 2 GB. | 3 a video, 2 an audio file |
+| `video-watch` | Time-stamped pictures of what the video shows and a transcript of what is said, up to 10 minutes a call. | 5 |
+| `transcribe` | The transcript with speakers and times. It listens to the sound, so a video without captions works too. | 3 |
+| `subtitle` | The subtitles as SRT or VTT. | 2 |
+| `video-info` | Title, length, views and formats of one video, or the videos of a channel, playlist or account. | 1 |
+
+A call that fails costs nothing. After the free credits, 500 more are $9, bought once, and they never expire ([plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=video-mcp)).
+
+## Connect it
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http suprsonic-video https://suprsonic.ai/v1/mcp/video
+```
+
+Run `/mcp` once to sign in.
+
+**Codex** (`~/.codex/config.toml`, shared by the CLI and the IDE extension)
+
+```toml
+[mcp_servers.suprsonic-video]
+url = "https://suprsonic.ai/v1/mcp/video"
+bearer_token_env_var = "SUPRSONIC_API_KEY"
+```
+
+**Claude** (web, desktop, mobile): Customize > Connectors > Add custom connector, and paste the address.
+
+**ChatGPT**: open Plugins, select the plus button and add the address as a custom server.
+
+**Cursor** (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "suprsonic-video": {
+      "url": "https://suprsonic.ai/v1/mcp/video",
+      "headers": { "Authorization": "Bearer omk_your_key" }
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "suprsonic-video": { "type": "http", "url": "https://suprsonic.ai/v1/mcp/video" }
+  }
+}
+```
+
+## Ask it
+
+- "Download https://www.instagram.com/reel/REEL_ID/ as MP4 and save it in this folder."
+- "What happens in this video between 2:00 and 4:00?"
+- "Give me the transcript of this TikTok, then three hooks in the same style."
+- "List the newest 20 videos of this channel and transcribe the two longest."
+
+## Good to know
+
+- A long video answers `processing` first, with when to ask again. Asking again is free, and most agents do it by themselves.
+- A video only signed-in viewers can see cannot be fetched, and costs nothing.
+- Download only what you own, have permission to use, or may use under the law where you are.
+- Search, scraping, company data and the other tools of the same account are on `https://suprsonic.ai/v1/mcp`.
+
+Guide: [suprsonic.ai/compare/video-download-mcp-server](https://suprsonic.ai/compare/video-download-mcp-server?utm_source=github&utm_medium=readme&utm_campaign=video-mcp). Questions: support@suprsonic.ai.
+
+Suprsonic is not affiliated with YouTube, TikTok, Instagram, X or Facebook.
