@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.suprsonic/video-download-transcript",
+  "title": "Suprsonic Video: download, watch and transcribe",
+  "description": "Download, watch and transcribe YouTube, TikTok, Instagram, X and Facebook videos from a link.",
+  "version": "0.3.6",
+  "websiteUrl": "https://suprsonic.ai/compare/video-download-mcp-server",
+  "icons": [
+    {
+      "src": "https://suprsonic.ai/images/suprsonic/suprsonic_orb_app_icon.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://suprsonic.ai/v1/mcp/video",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Only for a client without MCP sign-in: 'Bearer omk_...', your key from suprsonic.ai/app/api",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
