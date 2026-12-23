@@ -18,9 +18,9 @@ Streamable HTTP. A client that supports MCP sign-in needs only this address: the
 | `video-watch` | Time-stamped pictures of what the video shows and a transcript of what is said, up to 10 minutes a call. | 5 |
 | `transcribe` | The transcript with speakers and times. It listens to the sound, so a video without captions works too. | 3 |
 | `subtitle` | The subtitles as SRT or VTT. | 2 |
-| `video-info` | Title, length, views and formats of one video, or the videos of a channel, playlist or account. | 1 |
+| `video-info` | Title, length, views, formats and YouTube or TikTok captions (`captions: "original"`), or the videos of a channel, playlist or account. | 1 (0 when a video has no captions) |
 
-A call that fails costs nothing. After the free credits, 500 more are $9, bought once, and they never expire ([plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=video-mcp)).
+A call that fails costs nothing. After the free credits, 500 more are $9, bought once, and they never expire ([plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=video-mcp)), or $2 per 1,000 video details and captions from a prepaid balance. Try YouTube or TikTok captions in your browser without an account at [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=github&utm_medium=readme&utm_campaign=video-mcp) or [suprsonic.ai/tiktok-transcript](https://suprsonic.ai/tiktok-transcript?utm_source=github&utm_medium=readme&utm_campaign=video-mcp).
 
 ## Connect it
 
