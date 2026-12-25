@@ -14,8 +14,9 @@ Streamable HTTP. A client that supports MCP sign-in needs only this address: the
 
 | Tool | What the agent gets | Credits |
 | --- | --- | --- |
-| `video-download` | A link to the MP4, or the MP3 or M4A audio, that works for one hour. Up to 3 hours and 2 GB. | 3 a video, 2 an audio file |
+| `video-download` | A link to the MP4, or the MP3 or M4A audio, that works for one hour. Up to 3 hours and 2 GB. Pass `start_seconds` and `end_seconds` (up to 180 s) for a frame-accurate clip; more clips from the same video on the same day cost 0 extra credits. | 3 a video, 2 an audio file |
 | `video-watch` | Time-stamped pictures of what the video shows and a transcript of what is said, up to 10 minutes a call. | 5 |
+| `ad-breakdown` | Reverse-engineer a TikTok, Instagram Reels, YouTube or Facebook video ad into its hook, script, transcript, pacing and scene-by-scene storyboard. | 8 |
 | `transcribe` | The transcript with speakers and times. It listens to the sound, so a video without captions works too. | 3 |
 | `subtitle` | The subtitles as SRT or VTT. | 2 |
 | `video-info` | Title, length, views, formats and YouTube or TikTok captions (`captions: "original"`), or the videos of a channel, playlist or account. | 1 (0 when a video has no captions) |
