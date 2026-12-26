@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "suprsonic-video-mcp",
+  "description": "Dedicated Suprsonic Video MCP Server (ai.suprsonic/video-download-transcript): download, clip, watch, transcribe, and break down YouTube, TikTok, Instagram, X & Facebook videos inside Claude, Cursor, Codex, and VS Code.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "__pycache__",
+    "node_modules"
+  ]
+}
