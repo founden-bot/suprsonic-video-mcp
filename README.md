@@ -2,7 +2,7 @@
 
 A hosted MCP server that lets an AI agent work with a video from its link: download it or only its audio, watch what it shows, read what is said, make its subtitles, and list the videos of a channel or playlist. It takes public links of YouTube, TikTok, Instagram, X and Facebook, and direct links to a video file.
 
-Nothing to install: no yt-dlp, no ffmpeg, no local process. So it also works in ChatGPT, Claude on the web and cloud coding agents, which cannot start a server on your machine.
+Nothing to install: no yt-dlp, no ffmpeg, no local process. So it also works in ChatGPT, Claude on the web and cloud coding agents, which cannot start a server on your machine, and on a VPS, where YouTube asks yt-dlp to "sign in to confirm you're not a bot".
 
 ```
 https://suprsonic.ai/v1/mcp/video
@@ -75,6 +75,20 @@ hermes plugins install founden-bot/suprsonic-video-mcp/hermes-plugin
 ```
 
 Set `SUPRSONIC_API_KEY` in the profile's `.env` and start a new session.
+
+**OpenClaw** ([more](https://suprsonic.ai/integrations/openclaw?utm_source=openclaw&utm_medium=readme))
+
+```bash
+echo SUPRSONIC_API_KEY=omk_your_key >> ~/.openclaw/.env
+
+openclaw mcp add suprsonic --url https://suprsonic.ai/v1/mcp/video \
+  --transport streamable-http --timeout 180 --no-probe \
+  --header 'Authorization=Bearer ${SUPRSONIC_API_KEY}'
+
+openclaw gateway restart
+```
+
+**Agent Zero**: [a plugin with one tool](https://github.com/founden-bot/a0-suprsonic-video), which also saves the files in its work folder.
 
 ## Ask it
 
