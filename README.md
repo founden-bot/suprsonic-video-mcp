@@ -68,6 +68,14 @@ bearer_token_env_var = "SUPRSONIC_API_KEY"
 }
 ```
 
+**Hermes Agent** ([the plugin](hermes-plugin), with a skill that picks the cheapest tool)
+
+```bash
+hermes plugins install founden-bot/suprsonic-video-mcp/hermes-plugin
+```
+
+Set `SUPRSONIC_API_KEY` in the profile's `.env` and start a new session.
+
 ## Ask it
 
 - "Download https://www.instagram.com/reel/REEL_ID/ as MP4 and save it in this folder."

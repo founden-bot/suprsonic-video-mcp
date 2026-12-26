@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "suprsonic-video",
+  "version": "1.0.0",
+  "description": "Watch, transcribe and download a video from its link (YouTube, TikTok, Instagram, X, Facebook), also from a server YouTube blocks, through Suprsonic's hosted MCP server.",
+  "author": {
+    "name": "Suprsonic",
+    "email": "support@suprsonic.ai",
+    "url": "https://suprsonic.ai"
+  },
+  "repository": "https://github.com/founden-bot/suprsonic-video-mcp",
+  "homepage": "https://suprsonic.ai/compare/video-download-mcp-server?utm_source=hermes&utm_medium=plugin",
+  "license": "MIT",
+  "keywords": ["suprsonic", "video", "youtube", "tiktok", "instagram", "transcript", "subtitles", "watch-video", "video-download", "mcp"]
+}

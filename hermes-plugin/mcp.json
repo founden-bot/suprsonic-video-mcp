@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "suprsonic": {
+      "type": "streamable-http",
+      "url": "https://suprsonic.ai/v1/mcp/video",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}",
+        "User-Agent": "suprsonic-hermes-plugin/1.0.0"
+      }
+    }
+  }
+}
