@@ -24,7 +24,7 @@ Start a new session. Without the key Hermes does not start the `suprsonic` MCP s
 
 Then ask, for example:
 
-- "What does she show on screen between minute 2 and 5 of https://www.youtube.com/watch?v=aircAruvnKk?"
+- "What is on screen between minute 2 and 5 of https://www.youtube.com/watch?v=aircAruvnKk?"
 - "Give me the transcript of this TikTok with times."
 - "List the last 20 videos of this channel and summarize the three about pricing."
 
