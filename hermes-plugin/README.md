@@ -39,7 +39,7 @@ Then ask, for example:
 | `mcp__suprsonic__video_download` | A download link for the video, a part of it or its audio | 3, audio 2 |
 | `mcp__suprsonic__ad_breakdown` | A video ad's hook, script, pacing and scenes | 8 |
 
-A failed call is free. After the free credits: 500 credits are $9 once and do not expire, or a monthly plan
+A failed call is free. After the free credits: 500 credits are $9 once, valid for 12 months, or a monthly plan
 ([prices](https://suprsonic.ai/plans?utm_source=hermes&utm_medium=readme)).
 
 ## What a user should know
