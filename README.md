@@ -20,6 +20,8 @@ Streamable HTTP. A client that supports MCP sign-in needs only this address: the
 | `transcribe` | The transcript with speakers and times. It listens to the sound, so a video without captions works too. | 3 |
 | `subtitle` | The subtitles as SRT or VTT. | 2 |
 | `video-info` | Title, length, views, formats and YouTube or TikTok captions (`captions: "original"`), or the videos of a channel, playlist or account. | 1 (0 when a video has no captions) |
+| `estimate-cost` | Quote single or mixed multi-step workflows (e.g. `items: [{capability: "video-info", count: 10}, {capability: "video-download", count: 5, format: "mp4"}]`) against your live balance before spending. | 0 |
+| `file-link` | Renew an expiring temporary download URL by `job_id` within 24 hours without re-charging. | 0 |
 
 A call that fails costs nothing. After the free credits, 500 more are $9, bought once, valid for 12 months ([plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=readme&utm_campaign=video-mcp)), or $2 per 1,000 video details and captions from a prepaid balance. Try YouTube or TikTok captions in your browser without an account at [suprsonic.ai/youtube-transcript](https://suprsonic.ai/youtube-transcript?utm_source=github&utm_medium=readme&utm_campaign=video-mcp) or [suprsonic.ai/tiktok-transcript](https://suprsonic.ai/tiktok-transcript?utm_source=github&utm_medium=readme&utm_campaign=video-mcp).
 
@@ -56,6 +58,25 @@ bearer_token_env_var = "SUPRSONIC_API_KEY"
     }
   }
 }
+```
+
+**OpenClaw** (live ClawHub skill [`@suprsonic/suprsonic-video`](https://clawhub.ai/suprsonic/skills/suprsonic-video))
+
+```bash
+clawhub install suprsonic/suprsonic-video
+echo SUPRSONIC_API_KEY=omk_your_key >> ~/.openclaw/.env
+openclaw mcp add suprsonic --url https://suprsonic.ai/v1/mcp/video \
+  --transport streamable-http --timeout 180 --no-probe \
+  --header 'Authorization=Bearer ${SUPRSONIC_API_KEY}' \
+  --header 'User-Agent=suprsonic-openclaw-skill/1.0.0'
+openclaw gateway restart
+```
+
+**Hermes Agent** (official plugin catalog)
+
+```bash
+hermes plugins install suprsonic-video
+hermes plugins enable suprsonic-video
 ```
 
 **VS Code** (`.vscode/mcp.json`)
