@@ -2,64 +2,98 @@
 
 <img src="assets/suprsonic-icon.png" alt="Suprsonic" width="64">
 
-Give Hermes a video's link and it can watch it, read what is said, make subtitles or fetch the file: YouTube, TikTok,
-Instagram, X, Facebook and most other public video pages. The work happens on Suprsonic's servers, so it also works on a
-VPS or in a container, where YouTube answers yt-dlp with "Sign in to confirm you're not a bot".
+Official community plugin in the [NousResearch/hermes-agent plugin catalog](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/suprsonic-video.yaml) (`PR #176939`).
 
-One MCP connection and one skill. No Python code, no local server, no dependencies, no yt-dlp or FFmpeg.
+Give Hermes a video, playlist, or channel link (YouTube, TikTok, Instagram, X, Facebook, or direct media URL) and it can inspect metadata and captions, quote exact credit costs before running, watch timestamped frames, transcribe speakers, generate subtitles, or download selected MP4/audio files. Everything runs on Suprsonic's servers, so it works on any VPS or container where `yt-dlp` hits "Sign in to confirm you're not a bot".
 
-## Install
+One MCP connection and one workflow skill. No Python code, no local server, no dependencies, no `yt-dlp` or FFmpeg.
+
+## Clean Install
+
+From the official Hermes Agent catalog:
+
+```bash
+hermes plugins install suprsonic-video
+hermes plugins enable suprsonic-video
+```
+
+Or install directly from this repository:
 
 ```bash
 hermes plugins install founden-bot/suprsonic-video-mcp/hermes-plugin
+hermes plugins enable suprsonic-video
 ```
 
-Set your key in the active profile's `.env` ([get one](https://suprsonic.ai/get-api-key?utm_source=hermes&utm_medium=readme), 25 free credits):
+Create an API key at [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?starter=video&utm_source=hermes&utm_medium=readme) (25 free credits after email confirmation, no card required) and add it to your active Hermes profile's `.env` (typically `~/.hermes/.env`):
 
 ```bash
 SUPRSONIC_API_KEY=omk_...
 ```
 
-Start a new session. Without the key Hermes does not start the `suprsonic` MCP server, so the plugin adds no tools.
+Start a new Hermes session (or run `/reload-mcp`). Without `SUPRSONIC_API_KEY`, Hermes does not start the `suprsonic` MCP server and no tools are added.
 
-Then ask, for example:
+## Repeatable Workflow: Lookups -> Quote -> Selective Files
 
-- "What is on screen between minute 2 and 5 of https://www.youtube.com/watch?v=aircAruvnKk?"
-- "Give me the transcript of this TikTok with times."
-- "List the last 20 videos of this channel and summarize the three about pricing."
+A common Hermes pattern is inspecting a set of videos or a channel first, confirming the exact credit cost upfront, and downloading only the files worth keeping:
+
+1. **Inspect candidates (1 credit each):** Ask Hermes to list a channel or check captions/formats with `mcp__suprsonic__video_info`.
+2. **Confirm total price (0 credits):** Ask Hermes to call `mcp__suprsonic__estimate_cost` (for a single tool or a mixed workflow) or preview the selected URLs with `mcp__suprsonic__video_download` without `max_credits`.
+3. **Download with a hard ceiling or repeat-safe collection review:**
+   - **In-chat capped batch:** Approve `max_credits` so downloads never exceed your budget (`list_id` + `offset` resume pending jobs with zero duplicate charges).
+   - **Repeat-safe collection importer:** Pass `review_in_browser: true` to open Suprsonic's private review page, where returning runs automatically match and skip previously delivered URLs and continue in the background after your Hermes chat closes.
+
+Example prompt in Hermes:
+
+> "Inspect the latest 10 videos from this channel with Suprsonic, filter to the 5 covering pricing, quote the exact credits to download those 5 MP4s, and wait for my confirmation before fetching."
+
+### Predictable Credit Math
+
+| Example run | Breakdown | Total credits | Cost |
+| --- | --- | --- | --- |
+| Starter triage & download | 10 lookups (`1 cr`) + 5 MP4 downloads (`3 cr`) | 25 credits | Covered by 25 free starter credits |
+| Weekly audio archive | 5 lookups (`1 cr`) + 20 M4A/MP3 downloads (`2 cr`) | 45 credits | ~$0.81 out of a $9 Starter Pack (500 cr) |
+| Deep video study | 4 lookups (`1 cr`) + 4 watch calls (`5 cr`) | 24 credits | Covered by 25 free starter credits |
+
+After the 25 free credits, one **$9 Starter Pack** adds **500 credits** (valid for 12 months, no subscription). Failed calls always cost 0 credits. Full pricing: [suprsonic.ai/integrations/hermes-agent](https://suprsonic.ai/integrations/hermes-agent?utm_source=hermes&utm_medium=readme).
 
 ## Tools
 
 | Hermes tool | Use | Credits |
 | --- | --- | --- |
-| `mcp__suprsonic__video_info` | A video's details and captions, or the videos of a channel, playlist or account | 1 |
-| `mcp__suprsonic__video_watch` | Time-stamped pictures of what is shown and a transcript of what is said, 10 minutes a call | 5 |
-| `mcp__suprsonic__transcribe` | A transcript with speakers and times, also of a video without captions | 3 for the first 10 minutes, then 1 per 2 |
-| `mcp__suprsonic__subtitle` | SRT or VTT | 2 for the first 10 minutes, then 1 per 2 |
-| `mcp__suprsonic__video_download` | A download link for the video, a part of it or its audio | 3, audio 2 |
-| `mcp__suprsonic__ad_breakdown` | A video ad's hook, script, pacing and scenes | 8 |
+| `mcp__suprsonic__estimate_cost` | Free pre-run quote (single tool or mixed workflow) + balance check | 0 |
+| `mcp__suprsonic__video_info` | Video metadata/captions (YouTube, TikTok) or channel/playlist listing | 1 |
+| `mcp__suprsonic__video_download` | MP4/MP3/M4A download, clip, capped batch (`urls` + `max_credits`), or `review_in_browser=true` collection review | 3 (MP4), 2 (audio), 0 (preview/review) |
+| `mcp__suprsonic__video_watch` | Time-stamped pictures of what is shown + transcript (10 min/call) | 5 |
+| `mcp__suprsonic__transcribe` | Speaker-diarized transcript with timestamps (even without captions) | 3 first 10 min, then 1 per 2 |
+| `mcp__suprsonic__subtitle` | SRT or VTT subtitles | 2 first 10 min, then 1 per 2 |
+| `mcp__suprsonic__ad_breakdown` | Video ad hook, script, pacing, and storyboard | 8 |
+| `mcp__suprsonic__file_link` | Create a temporary link for a local file on your machine | 0 |
 
-A failed call is free. After the free credits: 500 credits are $9 once, valid for 12 months, or a monthly plan
-([prices](https://suprsonic.ai/plans?utm_source=hermes&utm_medium=readme)).
+## Clean-Setup Verification
 
-## What a user should know
+Verify the plugin manifest, live MCP endpoint, and 0-credit cost/preview checks from a fresh clone with zero third-party dependencies:
 
-- Requests go to `https://suprsonic.ai/v1/mcp/video`: the video links and options the agent picks. Suprsonic fetches
-  the video, and speech is transcribed by its speech providers. [Privacy](https://suprsonic.ai/privacy).
-- Each request sends `Authorization: Bearer $SUPRSONIC_API_KEY` and `User-Agent: suprsonic-hermes-plugin/1.0.0`. The key
-  comes from the profile through Hermes; the plugin reads no files.
-- Calls spend credits, as in the table.
-- No shell commands, local files, background processes, telemetry or self-updater.
-- It is for public videos you have the right to use. Private or signed-in videos do not work.
+```bash
+python3 examples/hermes_workflow_check.py
+```
 
-## Turn it off
+With `SUPRSONIC_API_KEY` set, the script also checks live 0-credit `estimate-cost`, list preview, and `review_in_browser` collection review responses. Pass `--run-live` to execute a real 1-credit `video-info` lookup and 3-credit `video-download`.
+
+## Security & Disclosure
+
+- Requests go to `https://suprsonic.ai/v1/mcp/video`: only the links and tool options the agent chooses. Speech is transcribed by Suprsonic's speech providers. [Privacy](https://suprsonic.ai/privacy).
+- Each request sends `Authorization: Bearer $SUPRSONIC_API_KEY` and `User-Agent: suprsonic-hermes-plugin/1.1.0`. The key is resolved from the active Hermes profile; the plugin reads no files.
+- No Python code, no shell commands, no background processes, no telemetry, and no self-updater inside `hermes-plugin/`.
+- Intended for public videos you have the right to use.
+
+## Turn It Off
 
 ```bash
 hermes plugins disable suprsonic-video
 ```
 
-or remove `SUPRSONIC_API_KEY` from the profile.
+or remove `SUPRSONIC_API_KEY` from the active profile `.env`.
 
 ## License
 
-MIT. Made by [Suprsonic](https://suprsonic.ai). Questions: support@suprsonic.ai, or an issue here.
+MIT. Made by [Suprsonic](https://suprsonic.ai/integrations/hermes-agent?utm_source=hermes&utm_medium=readme). Questions: support@suprsonic.ai or open an issue here.

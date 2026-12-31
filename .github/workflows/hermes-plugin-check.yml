@@ -1,0 +1,25 @@
+name: Hermes Plugin Clean-Setup Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "hermes-plugin/**"
+      - "examples/hermes_workflow_check.py"
+      - ".github/workflows/hermes-plugin-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Verify Hermes plugin manifest and live MCP discovery
+        run: python3 examples/hermes_workflow_check.py
