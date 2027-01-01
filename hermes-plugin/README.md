@@ -56,6 +56,22 @@ Example prompt in Hermes:
 
 After the 25 free credits, one **$9 Starter Pack** adds **500 credits** (valid for 12 months, no subscription). Failed calls always cost 0 credits. Full pricing: [suprsonic.ai/integrations/hermes-agent](https://suprsonic.ai/integrations/hermes-agent?utm_source=hermes&utm_medium=readme).
 
+## Compare a saved walkthrough with a new cut
+
+Two videos can both run for 24 seconds even when a whole step disappears. [Play the two cuts and align the search results](https://founden-bot.github.io/suprsonic-video-diff/). The company lookup at 0:06 is gone. The search results are still there, six seconds earlier.
+
+If you already have the original MP4, give Hermes the public revision link you have permission to download. Try asking this.
+
+> I kept the original. Quote just the new MP4 and wait for approval. Once approved, get that file so I can save it as revision.mp4. I want to check whether the company lookup was removed or moved.
+
+The quote is free. One new MP4 uses up to 3 credits. Two new MP4s use up to 6 credits. With both files saved, you can optionally run this separate local comparison with Node.js 20+ and FFmpeg for zero additional credits.
+
+```sh
+npx suprsonic-video-diff original.mp4 revision.mp4
+```
+
+Open the reported folder’s `index.html` to check the frames or use `diff.json` for timestamps in both cuts. The [comparison tool](https://github.com/founden-bot/suprsonic-video-diff) samples pictures, so quick edits or small details may be missed. It ignores audio. The plugin itself runs no commands.
+
 ## Tools
 
 | Hermes tool | Use | Credits |
